@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Optional short-content pass-through: `allowShortContent: true` on `POST /scrape` returns a Tier 3 or 4 page whose html is under 100 characters instead of failing it as `page returned empty content`, for callers that expect a tiny document (a bare redirect shell, a minimal status or health page) and want it back rather than an error. Only a page whose navigation succeeded is returned: a navigation that errored and left an empty document still fails with that error, and the `about:neterror` and persistent-challenge checks still apply. Off by default.
+
 ## [1.7.0] - 2026-09-28
 
 ### Added

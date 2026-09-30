@@ -68,6 +68,7 @@ export async function runTier4(
   screenshot?: boolean,
   capture: CaptureOptions = {},
   ignoreCertificateErrors?: boolean,
+  allowShortContent?: boolean,
 ): Promise<Tier4Result> {
   const start = Date.now()
 
@@ -175,7 +176,7 @@ export async function runTier4(
 
     const html = await page.content()
 
-    if (html.length < 100) {
+    if (html.length < 100 && (!allowShortContent || gotoErr instanceof Error)) {
       return { tier: 4, status: "error", durationMs: Date.now() - start, reason: "page returned empty content" }
     }
 

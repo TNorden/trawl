@@ -76,6 +76,10 @@ export interface ScrapeRequest {
   // instead of returned — see `certificateError` and the crossed-landing guard in
   // @trawl/tiers.
   ignoreCertificateErrors?: boolean
+  // Opt-in: return a Tier 3/4 page whose html is under 100 characters instead of failing
+  // it as "page returned empty content", when its navigation succeeded. Off by default. For
+  // callers that expect a tiny document (a bare redirect shell, a minimal status page).
+  allowShortContent?: boolean
   // Opt-in favicon collection from the browser tiers (2-4), returned as
   // `ScrapeResult.favicons`. The apex `/favicon.ico` and every declared
   // `<link rel~="icon">` are fetched from inside the page, so they carry the origin's

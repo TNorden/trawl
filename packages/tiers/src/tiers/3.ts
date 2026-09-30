@@ -84,6 +84,7 @@ export async function runTier3(
   screenshot?: boolean,
   capture: CaptureOptions = {},
   ignoreCertificateErrors?: boolean,
+  allowShortContent?: boolean,
 ): Promise<Tier3Result> {
   const start = Date.now()
 
@@ -203,8 +204,9 @@ export async function runTier3(
 
     const html = await page.content()
 
-    // Empty shell means the browser got nothing — treat as a load failure
-    if (html.length < 100) {
+    // Empty shell means the browser got nothing — treat as a load failure. A caller that
+    // opted in to short pages still gets the failure when the navigation itself errored.
+    if (html.length < 100 && (!allowShortContent || gotoErr instanceof Error)) {
       const errMsg = gotoErr instanceof Error ? gotoErr.message.split("\n")[0] : "page returned empty content"
       return { tier: 3, status: "error", durationMs: Date.now() - start, reason: errMsg }
     }
